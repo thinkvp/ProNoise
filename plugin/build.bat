@@ -54,6 +54,6 @@ if exist "%OUT%\ProNoise.aex" del /q "%OUT%\ProNoise.aex" >nul 2>nul
 if exist "%OUT%\ProNoise.aex" ren "%OUT%\ProNoise.aex" "ProNoise.old-%RANDOM%" || exit /b 1
 link /nologo /DLL /OUT:"%OUT%\ProNoise.aex" /IMPLIB:"%OBJ%\ProNoise.lib" ^
    "%OBJ%\ProNoise.obj" "%OBJ%\Log.obj" "%OBJ%\PremiereGpu.obj" "%OBJ%\GpuFilter.obj" "%OBJ%\GpuDenoise.obj" ^
-   "%OBJ%\ProNoisePiPL.res" %CUDALIBS% kernel32.lib user32.lib dxgi.lib || exit /b 1
+   "%OBJ%\ProNoisePiPL.res" %CUDALIBS% kernel32.lib user32.lib shell32.lib dxgi.lib || exit /b 1
 
 echo BUILD OK: %OUT%\ProNoise.aex

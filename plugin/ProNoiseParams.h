@@ -6,11 +6,12 @@
 #define PN_MATCH_NAME  "ThinkVP ProNoise"
 #define PN_CATEGORY    "ProNoise"
 #define PN_DESCRIPTION "GPU noise reduction that measures the noise from the footage itself."
+#define PN_RELEASES_URL "https://github.com/thinkvp/ProNoise/releases"
 
 // Keep in sync with AE_Effect_Version in ProNoisePiPL.r
 #define MAJOR_VERSION 0
 #define MINOR_VERSION 1
-#define BUG_VERSION   0
+#define BUG_VERSION   1
 #define STAGE_VERSION PF_Stage_DEVELOP
 #define BUILD_VERSION 1
 
@@ -33,6 +34,7 @@ enum
     PN_VIEW,
     PN_LOG,
     PN_ADV_END,    // ----
+    PN_UPDATES,    // "Check for updates" button: opens PN_RELEASES_URL
     PN_NUM_PARAMS
 };
 
@@ -53,6 +55,7 @@ enum
     PN_MEDIUM_DISK_ID = 12,
     PN_COARSE_DISK_ID = 13,
     PN_MOVING_DISK_ID = 14,
+    PN_UPDATES_DISK_ID = 15,
 };
 
 // "Moving areas" (p = value / 100): where the temporal step could use no

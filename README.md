@@ -52,6 +52,7 @@ footage, put it before the LUT / Lumetri Color.
 | Advanced > Mix | 0-100, 100 | Blend with the original. |
 | Advanced > View | Result / Frames used / Removed noise | For checking: where neighbours were used (white = all), or what was taken out (x4 around grey). |
 | Advanced > Write debug log | off | One line per frame in `%TEMP%\ProNoise.log`. |
+| ProNoise v… > Check for updates | button | Opens the Releases page; the row shows the installed version. |
 
 ## How it works
 

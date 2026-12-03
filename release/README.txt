@@ -55,6 +55,8 @@ USING IT
     View              Result, Frames used (white = all neighbours used) or
                       Removed noise (x4) - for checking.
     Write debug log   One line per frame in %TEMP%\ProNoise.log.
+  Check for updates   Opens the releases page in your browser; the row
+                      shows the installed version.
 
   Settings saved in projects made with an earlier version keep their
   values; reset the effect to get the current defaults.

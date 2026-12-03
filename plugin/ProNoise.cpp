@@ -225,8 +225,23 @@ PF_Err ParamsSetup(PF_InData* in_data, PF_OutData* out_data, PF_ParamDef*[], PF_
     AEFX_CLR_STRUCT(def);
     PF_END_TOPIC(PN_ADV_END_DISK_ID);
 
+    // opens the releases page in the browser; the row's name shows the installed version
+    char versionName[32];
+    PF_SPRINTF(versionName, "%s v%d.%d.%d", PN_NAME, MAJOR_VERSION, MINOR_VERSION, BUG_VERSION);
+    PF_ADD_BUTTON(versionName, "Check for updates", 0, PF_ParamFlag_SUPERVISE, PN_UPDATES_DISK_ID);
+
     out_data->num_params = PN_NUM_PARAMS;
     return err;
+}
+
+PF_Err UserChangedParam(PF_InData*, PF_OutData*, PF_ParamDef*[], const PF_UserChangedParamExtra* extra)
+{
+    if (extra && extra->param_index == PN_UPDATES)
+    {
+        const HINSTANCE r = ShellExecuteA(nullptr, "open", PN_RELEASES_URL, nullptr, nullptr, SW_SHOWNORMAL);
+        Log("Check for updates: opening %s (%s)", PN_RELEASES_URL, (INT_PTR)r > 32 ? "ok" : "failed");
+    }
+    return PF_Err_NONE;
 }
 
 // -------------------------------------------------------------- GPU engine
@@ -657,6 +672,9 @@ PF_Err EffectMain(PF_Cmd cmd, PF_InData* in_data, PF_OutData* out_data, PF_Param
         case PF_Cmd_GLOBAL_SETUP: err = GlobalSetup(in_data, out_data, params, output); break;
         case PF_Cmd_PARAMS_SETUP: err = ParamsSetup(in_data, out_data, params, output); break;
         case PF_Cmd_RENDER: err = Render(in_data, out_data, params, output); break;
+        case PF_Cmd_USER_CHANGED_PARAM:
+            err = UserChangedParam(in_data, out_data, params, static_cast<const PF_UserChangedParamExtra*>(extra));
+            break;
         default: break;
         }
     }
