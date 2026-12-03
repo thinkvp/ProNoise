@@ -1,0 +1,31 @@
+# Adobe After Effects / Premiere SDKs (Adobe licence; download from developer.adobe.com)
+/sdk/
+
+# Build output
+/plugin/build/
+
+# Test media and work files: test\make_test_clip.ps1 re-creates the synthetic clips;
+# real footage stays local
+/test/work/
+*.mp4
+*.mkv
+*.mov
+*.bgra
+*.bgra64
+*.raw
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+
+# Release packages (python release/make_release.py)
+/dist/
+
+# Source material dropped here for local work (full frames, clips): never committed
+/docs/
+
+# Experiments (local only)
+/trial/
